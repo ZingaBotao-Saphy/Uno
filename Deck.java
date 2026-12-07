@@ -1,15 +1,9 @@
-
 import java.util.ArrayList;
-import java.util.Random;
 
 public class Deck{
     private Game game;
-
-    Random random = new Random();
-
     ArrayList<Card> cards = new ArrayList<>();
-    //ask somewhere to select start cards number
-    int START_CARDS = 7;
+    int firstCards = 7;
     
     public Deck(Game game){
         this.game = game;
@@ -91,15 +85,23 @@ public class Deck{
         cards = game.stack.shuffle(sortedCards);
     }
 
+    public void placeTopCard(){
+        Card topCard;
+        while (true){ 
+            topCard = cards.removeLast();
+            if (!(topCard.face.contains(FACE.WILD))){
+                break;
+            }
+        }
+        game.stack.cards.add(topCard);
+        System.out.println("Top card: " + topCard.display());
+    }
     public void dealCards(){
-        for (int i = 0; i <= START_CARDS; i++){
+        for (int i = 0; i <= firstCards; i++){
             for (Player p : game.players){
                 p.cards.add(cards.removeLast());
             }
         }
-        Card topCard = cards.removeLast();
-        game.stack.cards.add(topCard);
-        System.out.println("TopCard: " + topCard.display());
     }
 
     public ArrayList<Card> drawCards(int drawNumber){

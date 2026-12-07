@@ -81,10 +81,16 @@ public class Game{
         }
     }
 
+    private void setCardAmount(){
+        int maxFirstCards = deck.cards.size();
+        System.out.println(Math.floor(maxFirstCards/players.size()));
+    }
+
     public void startGame(){
         System.out.println(""); // make an ascii here
         deck.createDeck();
         insertPlayers();
+        setCardAmount();
         deck.dealCards();
         System.out.println("First player is: " + getCurrentPlayer().name);
         getCurrentPlayer().selectCard(true);
