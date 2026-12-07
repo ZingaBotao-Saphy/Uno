@@ -84,10 +84,16 @@ public class Game{
         System.out.print("\033[H\033[2J\n");
     }
 
+    private void setCardAmount(){
+        int maxFirstCards = deck.cards.size();
+        System.out.println(Math.floor(maxFirstCards/players.size()));
+    }
+
     public void startGame(){
         System.out.println(""); // make an ascii here
         deck.createDeck();
         insertPlayers();
+        setCardAmount();
         deck.dealCards();
         System.out.println("First player is: " + getCurrentPlayer().name + "\n");
         try {
