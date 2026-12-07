@@ -2,7 +2,6 @@ import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.Random;
 import java.util.Scanner;
-import java.lang.Thread;
 
 public class Game{
     Scanner scanner = new Scanner(System.in);
@@ -85,8 +84,22 @@ public class Game{
     }
 
     private void setCardAmount(){
-        int maxFirstCards = deck.cards.size();
-        System.out.println(Math.floor(maxFirstCards/players.size()));
+        int firstCards;
+        int maxFirstCards = (int) Math.floor((deck.cards.size())/players.size());
+        System.out.println("Each player gets " + deck.firstCards + "cards. Would you like to change it? (1-" + maxFirstCards + ")");
+        while (true){ 
+            try{
+                firstCards = scanner.nextInt(); 
+                scanner.nextLine();
+                if (firstCards >= 1 && firstCards <= maxFirstCards){
+                    break;
+                }
+            } 
+            catch (InputMismatchException e){
+                scanner.nextLine();
+            }
+            System.out.print("Input a number in this range(1-" + maxFirstCards + ")");
+        }
     }
 
     public void startGame(){
