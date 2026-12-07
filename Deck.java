@@ -102,12 +102,9 @@ public class Deck{
                 p.cards.add(cards.removeLast());
             }
         }
-<<<<<<< HEAD
         Card topCard = cards.removeLast();
         game.stack.cards.add(topCard);
         System.out.println(topCard.display() + "\n");
-=======
->>>>>>> ea21bdbaca13eaef1bb290af2b4182b8c7083591
     }
 
     public ArrayList<Card> drawCards(int drawNumber){
