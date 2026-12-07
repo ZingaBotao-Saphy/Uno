@@ -86,7 +86,7 @@ public class Game{
     private void setCardAmount(){
         int firstCards;
         int maxFirstCards = (int) Math.floor((deck.cards.size())/players.size());
-        System.out.println("Each player gets " + deck.firstCards + "cards. Would you like to change it? (1-" + maxFirstCards + ")");
+        System.out.println("Each player gets " + deck.firstCards + " cards. Would you like to change it? (1-" + maxFirstCards + ")");
         while (true){ 
             try{
                 firstCards = scanner.nextInt(); 
@@ -100,6 +100,7 @@ public class Game{
             }
             System.out.print("Input a number in this range(1-" + maxFirstCards + ")");
         }
+        System.out.print("\033[H\033[2J\n");
     }
 
     public void startGame(){
