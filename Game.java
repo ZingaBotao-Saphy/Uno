@@ -2,6 +2,7 @@ import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.Random;
 import java.util.Scanner;
+import java.lang.Thread;
 
 public class Game{
     Scanner scanner = new Scanner(System.in);
@@ -12,6 +13,7 @@ public class Game{
     Stack stack;
     int turn = 0;
     int direction = 1;
+    int devMode = 1;
 
     public Game() {
         stack = new Stack();       
@@ -33,8 +35,8 @@ public class Game{
         String playerName;
         ArrayList<String> names = new ArrayList<>();
         int j = 0;
-        
-        System.out.print("Insert amount of players in a number (2-10): ");
+        System.out.print("\033[H\033[2J\n");
+        System.out.print("Number of players (2-10): ");
         while (true){ 
             try{
                 playerAmount = scanner.nextInt(); 
@@ -46,16 +48,17 @@ public class Game{
             catch (InputMismatchException e){
                 scanner.nextLine();
             }
-            System.out.print("Enter a valid number (2-10): ");
+            System.out.print("Number of players (2-10): ");
         }
 
+        System.out.print("\033[H\033[2J\n");
         for (int i = 0; i < playerAmount; i++){
-            System.out.print("Insert player" + i + ": ");
+            System.out.print("Player " + i + " name: ");
             playerName = scanner.nextLine();
             
             while (true){ 
                 if (playerName.length() <= 0){
-                    System.out.print("Enter a longer name: ");
+                    System.out.print("Name cannot be empty: ");
                     playerName = scanner.nextLine();
                 }
                 else if (names.contains(playerName)){
@@ -76,9 +79,9 @@ public class Game{
             Player player = new Player(name, this);
             players.add(player);
             names.remove(name);
-            System.out.println(players.get(j).name + ", Turn: " + k);
             j++;
         }
+        System.out.print("\033[H\033[2J\n");
     }
 
     public void startGame(){
@@ -86,7 +89,12 @@ public class Game{
         deck.createDeck();
         insertPlayers();
         deck.dealCards();
-        System.out.println("First player is: " + getCurrentPlayer().name);
+        System.out.println("First player is: " + getCurrentPlayer().name + "\n");
+        try {
+            Thread.sleep(4000 * devMode);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
         getCurrentPlayer().selectCard(true);
     }
 
@@ -120,6 +128,11 @@ public class Game{
 
         Player currentPlayer = getCurrentPlayer();
         System.out.println("Player: " + currentPlayer.name + "\n");
+        try {
+            Thread.sleep(4000 * devMode);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
 
         if (topCard.face.contains(FACE.DRAW)){
             currentPlayer.cards.addAll(deck.drawCards(topCard.drawNumber));

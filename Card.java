@@ -24,12 +24,12 @@ public class Card{
         String draw = "";
         String facePart = face.toString();
         if (drawNumber != 0){
-            draw = " D: " + drawNumber;
+            draw = " +" + drawNumber;
         }
         if (face.contains(FACE.NUMBER)){
             facePart = Integer.toString(number);
         }
 
-        return colour + " " + facePart + draw;
+        return "" + colour + " " + facePart + draw + "";
     }
 }

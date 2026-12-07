@@ -99,7 +99,7 @@ public class Deck{
         }
         Card topCard = cards.removeLast();
         game.stack.cards.add(topCard);
-        System.out.println("TopCard: " + topCard.display());
+        System.out.println(topCard.display() + "\n");
     }
 
     public ArrayList<Card> drawCards(int drawNumber){
@@ -110,13 +110,13 @@ public class Deck{
             cards = game.stack.shuffle(game.stack.cards);
         }
 
-        System.out.println("Cards drawn:");
+        System.out.println("\nCards drawn:");
         for (int i = 0; i < drawNumber; i++){
             Card drawnCard = cards.removeLast();
             drawnCards.add(drawnCard);
             System.out.println(drawnCard.display());
         }
-
+        System.out.println("");
         return drawnCards;
     }
 

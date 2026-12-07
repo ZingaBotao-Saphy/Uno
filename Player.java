@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.InputMismatchException;
+import java.lang.Thread;
 
 public class Player{
     private Game game;
@@ -33,16 +34,16 @@ public class Player{
 
         System.out.println("All cards (" + cards.size() + "):");
         for (int i = 0; i < cards.size(); i++){
-            System.out.print("| " + cards.get(i).display() + " |");
+            System.out.print("" + cards.get(i).display() + " | ");
         }
-        System.out.println("");
+        System.out.println("\n");
 
         if (availableSize > 1){
             for (int i = 0; i < availableSize; i++){
                 System.out.println(i + ": " + availableCards.get(i).display());
             }
 
-            System.out.println("Which card would you like? (0-" + (availableSize-1) + ")");
+            System.out.print("\nPlace card (0-" + (availableSize-1) + "): ");
             while (true){ 
                 try{
                     int desiredCard = game.scanner.nextInt(); 
@@ -55,7 +56,7 @@ public class Player{
                 catch (InputMismatchException e){
                     game.scanner.nextLine();
                 }
-                System.out.println("Enter a valid number.(0-" + (availableSize-1) + ")");
+                System.out.print("Place card (0-" + (availableSize-1) + "): ");
             }
         }
         else if (availableSize == 1){
@@ -69,6 +70,12 @@ public class Player{
         }
         else if (availableSize == 0){
             System.out.println("No cards available");
+            try {
+                Thread.sleep(2000);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+            System.out.print("\033[H\033[2J\n");
             game.changeTurn();
         }
     }
@@ -80,8 +87,9 @@ public class Player{
             card.colour = chooseColour();
         }
 
-        unoCall = validCall(); 
-        System.out.println("Placing " + card.display());
+        unoCall = validCall();
+        System.out.print("\033[H\033[2J\n");
+        System.out.println(card.display() + "\n");
         game.stack.cards.addLast(card);
         cards.remove(card);
         game.unoSystem(this);
@@ -94,10 +102,11 @@ public class Player{
     }
 
     private boolean validCall(){
-        System.out.print("Call: ");
+        System.out.println("\n(Y) Confirm card | (C) Select a different card | (UNO) Confirm & Call Uno");
+        System.out.print("Pick an action: ");
         String call = game.scanner.nextLine();
         switch (call.trim().toUpperCase()){
-            case "" -> {return false;}
+            case "Y" -> {return false;}
             case "C" -> selectCard(true);
             case "UNO" -> {return true;}
             default -> {
@@ -109,7 +118,7 @@ public class Player{
     }
 
     private COLOUR chooseColour(){
-        System.out.println("Choose:\n (r) RED | (g) GREEN | (b) BLUE | y (YELLOW)");
+        System.out.println("Pick a color:\n(R) RED | (G) GREEN | (B) BLUE | (Y) YELLOW");
         String letter = game.scanner.nextLine();
         switch (letter.trim().toLowerCase()){
             case "r":
