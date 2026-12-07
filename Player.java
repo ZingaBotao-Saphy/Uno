@@ -51,7 +51,8 @@ public class Player{
                         placeCard(desiredCard);
                         return;
                     }
-                } catch (InputMismatchException e){
+                } 
+                catch (InputMismatchException e){
                     game.scanner.nextLine();
                 }
                 System.out.println("Enter a valid number.(0-" + (availableSize-1) + ")");

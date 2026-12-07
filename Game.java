@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.InputMismatchException;
 import java.util.Random;
 import java.util.Scanner;
 
@@ -27,26 +28,61 @@ public class Game{
     }
 
     private void insertPlayers(){
-        // some code to determine how many players there are and their names
-
+        int playerAmount;
+        int currentIndex;
+        String playerName;
         ArrayList<String> names = new ArrayList<>();
-        names.add("Paulo");
-        names.add("Saphy");
-        names.add("Shaun");
-        names.add("Wenjie");
-        int i = 0;
+        int j = 0;
+        
+        System.out.print("Insert amount of players in a number (2-10): ");
+        while (true){ 
+            try{
+                playerAmount = scanner.nextInt(); 
+                scanner.nextLine();
+                if (playerAmount > 1 && playerAmount < 11){
+                    break;
+                }
+            } 
+            catch (InputMismatchException e){
+                scanner.nextLine();
+            }
+            System.out.print("Enter a valid number (2-10): ");
+        }
+
+        for (int i = 0; i < playerAmount; i++){
+            System.out.print("Insert player" + i + ": ");
+            playerName = scanner.nextLine();
+            
+            while (true){ 
+                if (playerName.length() <= 0){
+                    System.out.print("Enter a longer name: ");
+                    playerName = scanner.nextLine();
+                }
+                else if (names.contains(playerName)){
+                    System.out.print(playerName + " already exists, choose a different name: ");
+                    playerName = scanner.nextLine();
+                }
+                else{
+                    break;
+                }
+            }
+            names.add(playerName);
+        }
+        
         while (!names.isEmpty()){
-            int currentIndex = random.nextInt(names.size());
+            int k = j + 1;
+            currentIndex = random.nextInt(names.size());
             String name = names.get(currentIndex);
             Player player = new Player(name, this);
             players.add(player);
             names.remove(name);
-            System.out.println("Player: " + players.get(i).name + " Turn: " + i);
-            i++;
+            System.out.println(players.get(j).name + ", Turn: " + k);
+            j++;
         }
     }
 
     public void startGame(){
+        System.out.println(""); // make an ascii here
         deck.createDeck();
         insertPlayers();
         deck.dealCards();
@@ -56,9 +92,9 @@ public class Game{
 
     private void EndGame(){
         scanner.close();
-        System.out.println("Game over!");
+        System.out.println("Game over!"); // make the ascii here too
         for (int i = 0; i < winners.size(); i++){
-            System.out.println(i + ":" + winners.get(i).name);
+            System.out.println(i + ":" + winners.get(i).name); // maybe a podium
         }
     }
 
